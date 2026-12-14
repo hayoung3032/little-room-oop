@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayoung's Little Room</title>
+
+<style>
+:root {
+    --cream: #faf7ef;
+    --green: #77896e;
+    --dark: #354638;
+    --brown: #796957;
+    --paper: #fffdf8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: Georgia, serif;
+    line-height: 1.8;
+}
+
+nav {
+    background: #e5eadf;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+nav a {
+    color: var(--dark);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 8%;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 260px;
+    max-width: 600px;
+}
+
+.small {
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: var(--green);
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.1;
+    margin: 20px 0;
+    font-weight: normal;
+}
+
+h2 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--brown);
+}
+
+.quote {
+    font-size: 19px;
+    font-style: italic;
+}
+
+.button {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 18px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.postcard {
+    width: 300px;
+    background: var(--paper);
+    padding: 30px;
+    border: 1px solid #ded8ca;
+    box-shadow: 8px 12px 25px #594b3520;
+    transform: rotate(3deg);
+    text-align: center;
+    transition: 0.4s;
+}
+
+.postcard:hover {
+    transform: rotate(0deg);
+}
+
+.illustration {
+    background: #e5eadf;
+    border-radius: 100px 100px 8px 8px;
+    padding: 45px 10px;
+    font-size: 60px;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.about {
+    background: #e8ece2;
+    text-align: center;
+}
+
+.about p {
+    max-width: 680px;
+    margin: 20px auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.card {
+    background: var(--paper);
+    border: 1px solid #ded8ca;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #594b3515;
+}
+
+.emoji {
+    font-size: 48px;
+}
+
+.card h3 {
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.learning {
+    background: #f0ece2;
+}
+
+.notebook {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: var(--paper);
+    border-left: 6px solid var(--green);
+    border-radius: 5px 15px 15px 5px;
+}
+
+.note {
+    padding: 17px 0;
+    border-bottom: 1px dashed #d5cdbd;
+}
+
+.note:last-child {
+    border-bottom: none;
+}
+
+.note span {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.contact {
+    text-align: center;
+}
+
+footer {
+    background: #e5eadf;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    color: var(--brown);
+}
+
+.reveal {
+    animation: appear 1s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        text-align: center;
+        gap: 30px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .notebook {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">hayoung's little room ♡</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#learning">Learning</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-text reveal">
+        <div class="small">WELCOME TO MY LITTLE CORNER</div>
+
+        <h1>Hello,<br>I'm Hayoung.</h1>
+
+        <p class="quote">
+            One stitch, one page,<br>
+            one step at a time.
+        </p>
+
+        <p>
+            A second-year Computer Engineering student
+            collecting little joys, new experiences,
+            and moments of growth.
+        </p>
+
+        <a href="#about" class="button">
+            Get to know me ↓
+        </a>
+    </div>
+
+    <div class="postcard">
+        <div class="illustration">
+            🧶<br>📓 🌿
+        </div>
+
+        <p><i>A little room for everything I love.</i></p>
+    </div>
+</header>
+
+<section class="about" id="about">
+    <div class="small">CHAPTER 01</div>
+    <h2>A Little About Me</h2>
+
+    <p>
+        Hi! I'm Hayoung, a sophomore majoring in
+        Computer Engineering at Hankuk University
+        of Foreign Studies.
+    </p>
+
+    <p>
+        Outside of studying, I enjoy knitting,
+        writing in my journal, and organizing my room.
+        I love the quiet satisfaction of creating
+        something and making my surroundings feel
+        a little more like home.
+    </p>
+
+    <p>
+        This website is my own little corner of
+        the internet, where learning and everyday
+        happiness come together.
+    </p>
+</section>
+
+<section id="hobbies">
+    <div class="heading">
+        <div class="small">CHAPTER 02</div>
+        <h2>My Little Joys</h2>
+        <p>Small things that make ordinary days special.</p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card">
+            <div class="emoji">🧶</div>
+            <h3>Knitting</h3>
+            <p>
+                I enjoy creating something with my hands,
+                watching a simple ball of yarn slowly
+                turn into something meaningful.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="emoji">📓</div>
+            <h3>Journaling</h3>
+            <p>
+                Writing down my thoughts and memories
+                helps me appreciate the little moments
+                that might otherwise be forgotten.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="emoji">🪴</div>
+            <h3>Organizing</h3>
+            <p>
+                I love making my room a cozy,
+                tidy, and peaceful place where
+                I can feel comfortable and refreshed.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="learning" id="learning">
+    <div class="heading">
+        <div class="small">CHAPTER 03</div>
+        <h2>My Learning Journal</h2>
+        <p>Little steps in my university journey.</p>
+    </div>
+
+    <div class="notebook">
+
+        <div class="note">
+            <span>01 / UNIVERSITY</span>
+            <h3>Computer Engineering</h3>
+            <p>
+                Exploring computing and developing
+                my knowledge through university courses.
+            </p>
+        </div>
+
+        <div class="note">
+            <span>02 / LEARNING</span>
+            <h3>Open Source & GitHub</h3>
+            <p>
+                Learning how to organize repositories,
+                manage files, and use GitHub as a place
+                to document my work.
+            </p>
+        </div>
+
+        <div class="note">
+            <span>03 / PROJECT</span>
+            <h3>My Personal Website</h3>
+            <p>
+                A portfolio built with HTML and CSS,
+                bringing my interests and academic
+                journey together in one little space.
+            </p>
+        </div>
+
+        <div class="note">
+            <span>04 / NEXT CHAPTER</span>
+            <h3>Still Exploring</h3>
+            <p>
+                I am still discovering what I enjoy
+                and where I want to go. For now,
+                I want to keep learning and trying
+                new things at my own pace.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="small">CHAPTER 04</div>
+    <h2>Let's Stay Connected</h2>
+
+    <p>
+        Thank you for visiting my little room.<br>
+        I hope you enjoyed your stay!
+    </p>
+
+    <a class="button"
+       href="https://github.com/hayoung3032"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit My GitHub ↗
+    </a>
+</section>
+
+<footer>
+    <p>Hayoung's Little Room · 2026</p>
+    Made with little joys & curiosity ♡
+</footer>
+
+</body>
+</html>
