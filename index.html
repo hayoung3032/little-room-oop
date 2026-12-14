@@ -145,7 +145,7 @@ section {
 
 .heading {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 30px;
 }
 
 .about {
@@ -189,6 +189,13 @@ section {
     font-weight: normal;
 }
 
+.card small {
+    color: var(--green);
+    background: #e5eadf;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
 .learning {
     background: #f0ece2;
 }
@@ -229,19 +236,57 @@ footer {
     color: var(--brown);
 }
 
-.reveal {
-    animation: appear 1s ease both;
+/* 새롭게 추가한 검색 및 필터 디자인 */
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.controls input,
+.controls select,
+.controls button,
+.toggle-btn {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 18px;
+    border: 1px solid #c5ccbc;
+    border-radius: 10px;
+}
+
+.controls input,
+.controls select {
+    background: var(--paper);
+    color: var(--dark);
+}
+
+.controls button,
+.toggle-btn {
+    background: #e5eadf;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+.controls button:hover,
+.toggle-btn:hover {
+    background: var(--green);
+    color: white;
+}
+
+.toggle-btn {
+    margin: 15px 0;
+}
+
+#resultCount {
+    text-align: center;
+    font-size: 14px;
+}
+
+/* 접힌 콘텐츠를 숨김 */
+[hidden] {
+    display: none !important;
 }
 
 @media (max-width: 700px) {
@@ -298,7 +343,7 @@ footer {
 </nav>
 
 <header class="hero">
-    <div class="hero-text reveal">
+    <div class="hero-text">
         <div class="small">WELCOME TO MY LITTLE CORNER</div>
 
         <h1>Hello,<br>I'm Hayoung.</h1>
@@ -323,7 +368,6 @@ footer {
         <div class="illustration">
             🧶<br>📓 🌿
         </div>
-
         <p><i>A little room for everything I love.</i></p>
     </div>
 </header>
@@ -332,25 +376,34 @@ footer {
     <div class="small">CHAPTER 01</div>
     <h2>A Little About Me</h2>
 
-    <p>
-        Hi! I'm Hayoung, a sophomore majoring in
-        Computer Engineering at Hankuk University
-        of Foreign Studies.
-    </p>
+    <!-- 자기소개 섹션 펼침 및 접힘 버튼 -->
+    <button class="toggle-btn"
+            data-target="aboutContent"
+            aria-controls="aboutContent">
+        Hide −
+    </button>
 
-    <p>
-        Outside of studying, I enjoy knitting,
-        writing in my journal, and organizing my room.
-        I love the quiet satisfaction of creating
-        something and making my surroundings feel
-        a little more like home.
-    </p>
+    <div id="aboutContent">
+        <p>
+            Hi! I'm Hayoung, a sophomore majoring in
+            Computer Engineering at Hankuk University
+            of Foreign Studies.
+        </p>
 
-    <p>
-        This website is my own little corner of
-        the internet, where learning and everyday
-        happiness come together.
-    </p>
+        <p>
+            Outside of studying, I enjoy knitting,
+            writing in my journal, and organizing my room.
+            I love the quiet satisfaction of creating
+            something and making my surroundings feel
+            a little more like home.
+        </p>
+
+        <p>
+            This website is my own little corner of
+            the internet, where learning and everyday
+            happiness come together.
+        </p>
+    </div>
 </section>
 
 <section id="hobbies">
@@ -358,39 +411,38 @@ footer {
         <div class="small">CHAPTER 02</div>
         <h2>My Little Joys</h2>
         <p>Small things that make ordinary days special.</p>
+
+        <!-- 취미 섹션 펼침 및 접힘 버튼 -->
+        <button class="toggle-btn"
+                data-target="hobbyContent"
+                aria-controls="hobbyContent">
+            Hide −
+        </button>
     </div>
 
-    <div class="cards">
+    <div id="hobbyContent">
 
-        <article class="card">
-            <div class="emoji">🧶</div>
-            <h3>Knitting</h3>
-            <p>
-                I enjoy creating something with my hands,
-                watching a simple ball of yarn slowly
-                turn into something meaningful.
-            </p>
-        </article>
+        <!-- 취미 검색 및 카테고리 필터 -->
+        <div class="controls">
+            <input type="text"
+                   id="hobbySearch"
+                   aria-label="Search hobbies"
+                   placeholder="Search my hobbies...">
 
-        <article class="card">
-            <div class="emoji">📓</div>
-            <h3>Journaling</h3>
-            <p>
-                Writing down my thoughts and memories
-                helps me appreciate the little moments
-                that might otherwise be forgotten.
-            </p>
-        </article>
+            <select id="categoryFilter"
+                    aria-label="Filter by category">
+                <option value="All">All</option>
+                <option value="Creative">Creative</option>
+                <option value="Lifestyle">Lifestyle</option>
+            </select>
 
-        <article class="card">
-            <div class="emoji">🪴</div>
-            <h3>Organizing</h3>
-            <p>
-                I love making my room a cozy,
-                tidy, and peaceful place where
-                I can feel comfortable and refreshed.
-            </p>
-        </article>
+            <button id="resetFilter">Reset</button>
+        </div>
+
+        <p id="resultCount" aria-live="polite"></p>
+
+        <!-- JavaScript 객체를 이용해 카드를 자동 생성 -->
+        <div class="cards" id="hobbyCards"></div>
 
     </div>
 </section>
@@ -400,50 +452,58 @@ footer {
         <div class="small">CHAPTER 03</div>
         <h2>My Learning Journal</h2>
         <p>Little steps in my university journey.</p>
+
+        <!-- 학습 기록 펼침 및 접힘 버튼 -->
+        <button class="toggle-btn"
+                data-target="learningContent"
+                aria-controls="learningContent">
+            Hide −
+        </button>
     </div>
 
-    <div class="notebook">
+    <div id="learningContent">
+        <div class="notebook">
 
-        <div class="note">
-            <span>01 / UNIVERSITY</span>
-            <h3>Computer Engineering</h3>
-            <p>
-                Exploring computing and developing
-                my knowledge through university courses.
-            </p>
+            <div class="note">
+                <span>01 / UNIVERSITY</span>
+                <h3>Computer Engineering</h3>
+                <p>
+                    Exploring computing and developing
+                    my knowledge through university courses.
+                </p>
+            </div>
+
+            <div class="note">
+                <span>02 / LEARNING</span>
+                <h3>Open Source &amp; GitHub</h3>
+                <p>
+                    Learning how to organize repositories,
+                    manage files, and document my work.
+                </p>
+            </div>
+
+            <div class="note">
+                <span>03 / PROJECT</span>
+                <h3>My Personal Website</h3>
+                <p>
+                    A portfolio built with HTML and CSS,
+                    bringing my interests and academic
+                    journey together in one little space.
+                </p>
+            </div>
+
+            <div class="note">
+                <span>04 / NEXT CHAPTER</span>
+                <h3>Still Exploring</h3>
+                <p>
+                    I am still discovering what I enjoy
+                    and where I want to go. For now,
+                    I want to keep learning and trying
+                    new things at my own pace.
+                </p>
+            </div>
+
         </div>
-
-        <div class="note">
-            <span>02 / LEARNING</span>
-            <h3>Open Source & GitHub</h3>
-            <p>
-                Learning how to organize repositories,
-                manage files, and use GitHub as a place
-                to document my work.
-            </p>
-        </div>
-
-        <div class="note">
-            <span>03 / PROJECT</span>
-            <h3>My Personal Website</h3>
-            <p>
-                A portfolio built with HTML and CSS,
-                bringing my interests and academic
-                journey together in one little space.
-            </p>
-        </div>
-
-        <div class="note">
-            <span>04 / NEXT CHAPTER</span>
-            <h3>Still Exploring</h3>
-            <p>
-                I am still discovering what I enjoy
-                and where I want to go. For now,
-                I want to keep learning and trying
-                new things at my own pace.
-            </p>
-        </div>
-
     </div>
 </section>
 
@@ -466,8 +526,11 @@ footer {
 
 <footer>
     <p>Hayoung's Little Room · 2026</p>
-    Made with little joys & curiosity ♡
+    Made with little joys &amp; curiosity ♡
 </footer>
+
+<!-- 객체지향 JavaScript 파일 연결 -->
+<script src="script.js"></script>
 
 </body>
 </html>
